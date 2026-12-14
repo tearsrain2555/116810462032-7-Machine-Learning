@@ -15,8 +15,6 @@ ECG Heartbeat Clustering
 
 ชุดข้อมูล MIT-BIH ประกอบด้วยสัญญาณคลื่นไฟฟ้าหัวใจ 1 จังหวะการเต้นต่อ 1 แถว (187 จุดเวลา ที่ความถี่สุ่ม `125 Hz`) พร้อมป้ายกำกับ 5 ประเภท (`0`: Normal, `1`: Supraventricular, `2`: Ventricular, `3`: Fusion, `4`: Unknown)
 
-> หมายเหตุ: ป้ายกำกับ (`label`) ถูกแยกเก็บไว้เพื่อใช้ **ประเมินผลเปรียบเทียบเท่านั้น** ไม่ได้นำไปใช้ฝึกโมเดล K-Means
-
 1. **การกรองสัญญาณรบกวน (`preprocess.py`):** ใช้ Butterworth Low-pass Filter ที่ความถี่ตัด `40 Hz`
 2. **การคัดเลือกและสกัดคุณลักษณะ (Feature Extraction):** สกัดคุณลักษณะทางสถิติและรูปร่างของสัญญาณ ECG ได้แก่ `std`, `min`, `max`, `range`, `skewness`, `kurtosis`, `line_length` และ `zero_cross`
 3. **การจัดการข้อมูลที่ไม่สมบูรณ์ (Missing / Infinite Values):** ตรวจสอบค่า `NaN` และ `Inf` จากนั้นแทนที่ด้วยค่ามัธยฐาน (Median) ของแต่ละคอลัมน์
